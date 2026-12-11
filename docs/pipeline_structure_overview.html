@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perturb-Seq Pipeline Workflow Overview</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0e1a;
+  --panel: #111827;
+  --border: #1f2d45;
+  --accent1: #3b82f6;
+  --accent2: #8b5cf6;
+  --accent3: #10b981;
+  --accent4: #f59e0b;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --card: #172033;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+a { color: var(--accent1); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.hero {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: radial-gradient(ellipse at 50% 0%, #1e1b4b 0%, #0a0e1a 70%);
+  position: relative;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.hero h1 span {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  max-width: 780px;
+  font-size: 1.12rem;
+  color: #94a3b8;
+  margin-top: 1.2rem;
+  line-height: 1.7;
+}
+.hero-badge {
+  background: rgba(59,130,246,.15);
+  border: 1px solid rgba(59,130,246,.4);
+  color: var(--accent1);
+  border-radius: 20px;
+  padding: .35rem 1rem;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 4.3rem 2rem;
+}
+.section-label {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent1);
+  margin-bottom: .6rem;
+}
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: .8rem;
+}
+.section-sub {
+  color: #94a3b8;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 760px;
+  margin-bottom: 2.2rem;
+}
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.pipe-step {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 0 1.3rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.pipe-step.visible { opacity: 1; transform: none; }
+.pipe-track { display: flex; flex-direction: column; align-items: center; }
+.pipe-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%; border: 3px solid;
+  background: var(--bg); margin-top: 1.7rem;
+}
+.pipe-line { width: 2px; flex: 1; background: linear-gradient(180deg, currentColor 0%, transparent 100%); opacity: .35; }
+.pipe-body { padding: 1.35rem 0 2rem; }
+.pipe-tag {
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; margin-bottom: .35rem;
+}
+.pipe-name { font-size: 1.2rem; font-weight: 700; margin-bottom: .5rem; }
+.pipe-desc { color: #94a3b8; font-size: .92rem; line-height: 1.65; margin-bottom: .85rem; }
+.pipe-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 6px;
+  padding: .25rem .7rem;
+  font-size: .76rem;
+  color: #cbd5e1;
+}
+.chip.cpu { background: rgba(59,130,246,.1); border-color: rgba(59,130,246,.35); color: #93c5fd; }
+.chip.gpu { background: rgba(139,92,246,.15); border-color: rgba(139,92,246,.4); color: #a78bfa; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+.card h3 { font-size: 1rem; margin-bottom: .5rem; }
+.card p { color: #94a3b8; font-size: .9rem; line-height: 1.6; }
+.tree {
+  background: #0d1524;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  font-family: SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: .82rem;
+  color: #cbd5e1;
+  overflow-x: auto;
+  line-height: 1.65;
+}
+.quickstart {
+  background: linear-gradient(135deg, #0f1d35, #1e1b4b);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+}
+.soon-badge {
+  display: inline-block;
+  background: rgba(245,158,11,.15);
+  border: 1px solid rgba(245,158,11,.4);
+  color: var(--accent4);
+  border-radius: 20px;
+  padding: .3rem .9rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.code {
+  background: #07090f;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-top: 1rem;
+  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .82rem;
+  line-height: 1.75;
+  overflow-x: auto;
+  color: #93c5fd;
+}
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+  font-size: .82rem;
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-badge">SLURM + Apptainer</div>
+  <h1>Perturb-Seq <span>Pipeline Structure</span></h1>
+  <p class="hero-sub">Overview of the operational architecture under _pipelines: configuration sources, shell-orchestrated stage execution, log parsing, and HTML dashboard generation. A Nextflow DSL2 mode is planned but not yet available &mdash; see the note below.</p>
+</div>
+
+<section>
+  <div class="section-label">Reference</div>
+  <h2 class="section-title">Original Pipeline Workflow Figure</h2>
+  <p class="section-sub">The same high-level workflow diagram used to first describe this pipeline, kept here for reference alongside the operational structure below.</p>
+  <img src="./pipeline_overview.png" alt="Perturb-Seq pipeline workflow overview" style="max-width:100%;border-radius:12px;border:1px solid var(--border);">
+</section>
+
+
+<section>
+  <div class="section-label">Execution Flow</div>
+  <h2 class="section-title">End-to-End Pipeline</h2>
+  <p class="section-sub">The shell orchestrator drives all four logical stages below. sgRNA and HTO extraction/count metrics are parsed from the same time log per library, using first-match as sgRNA and second-match as HTO.</p>
+
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="pipe-track"><div class="pipe-dot" style="border-color:#3b82f6"></div><div class="pipe-line" style="color:#3b82f6"></div></div>
+      <div class="pipe-body">
+        <div class="pipe-tag" style="color:#3b82f6">Step 1</div>
+        <div class="pipe-name">Transcriptome Processing</div>
+        <div class="pipe-desc">Per-library transcriptome processing in SLURM runners; library metadata comes from libraries.tsv and runtime parameters from pipeline_parameters.tsv/json.</div>
+        <div class="pipe-chips"><span class="chip cpu">CPU</span><span class="chip">_step1_process_transcriptome</span><span class="chip">sentinel-aware</span></div>
+      </div>
+    </div>
+
+    <div class="pipe-step">
+      <div class="pipe-track"><div class="pipe-dot" style="border-color:#8b5cf6"></div><div class="pipe-line" style="color:#8b5cf6"></div></div>
+      <div class="pipe-body">
+        <div class="pipe-tag" style="color:#8b5cf6">Step 2</div>
+        <div class="pipe-name">Demux + FBA</div>
+        <div class="pipe-desc">Demultiplexing and FBA count/extract execution. Within each library, sgRNA and HTO parts can run concurrently if queue bandwidth allows; logs are consolidated into *_full and out_demux files.</div>
+        <div class="pipe-chips"><span class="chip gpu">Apptainer containerized</span><span class="chip">_step2_demux</span><span class="chip">concurrency capped</span></div>
+      </div>
+    </div>
+
+    <div class="pipe-step">
+      <div class="pipe-track"><div class="pipe-dot" style="border-color:#10b981"></div><div class="pipe-line" style="color:#10b981"></div></div>
+      <div class="pipe-body">
+        <div class="pipe-tag" style="color:#10b981">Step 3</div>
+        <div class="pipe-name">Cross-Library Aggregation</div>
+        <div class="pipe-desc">Combines per-library outputs, aggregates guide-level tables, and computes dropout/duplicate summaries used by QA and reporting.</div>
+        <div class="pipe-chips"><span class="chip cpu">CPU</span><span class="chip">_all_lanes_combined/aggr_dataframe</span><span class="chip">dropout + duplicate stats</span></div>
+      </div>
+    </div>
+
+    <div class="pipe-step">
+      <div class="pipe-track"><div class="pipe-dot" style="border-color:#f59e0b"></div><div class="pipe-line" style="color:#f59e0b;opacity:0"></div></div>
+      <div class="pipe-body">
+        <div class="pipe-tag" style="color:#f59e0b">Step 4</div>
+        <div class="pipe-name">Metrics Parsing + Dashboard</div>
+        <div class="pipe-desc">Parses newest non-empty time and demux logs, records selected occurrence index, builds metrics TSV, and emits a rich HTML dashboard for library-level and collective review.</div>
+        <div class="pipe-chips"><span class="chip cpu">CPU</span><span class="chip">_pipelines/dashboard</span><span class="chip">interactive filtering + chart toggles</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Structure</div>
+  <h2 class="section-title">Key Directories</h2>
+  <div class="grid">
+    <div class="card"><h3>config</h3><p>TSV-first configuration layer: pipeline parameters, library declarations, and JSON generation for runtime consumers.</p></div>
+    <div class="card"><h3>shell</h3><p>Primary SLURM orchestration path with job dependency wiring, sentinel checks, debug options, and stage-specific runner scripts.</p></div>
+    <div class="card"><h3>nextflow <span class="soon-badge">coming soon</span></h3><p>Nextflow DSL2 mode is planned to mirror shell-mode stages and outputs, but is not yet implemented/working. Use shell mode for now.</p></div>
+    <div class="card"><h3>dashboard</h3><p>Rendered artifacts: step2_metrics.tsv and pipeline_overview.html, including matched time/demux pair summaries.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Filesystem Map</div>
+  <h2 class="section-title">Pipeline Tree Snapshot</h2>
+  <div class="tree">_pipelines/
+  config/
+    pipeline_parameters.tsv
+    libraries.tsv
+  shell/
+    run_shell_pipeline.sh
+    bin/
+      parse_step2_logs.py
+      aggregate_dataframe.py
+      generate_dashboard.py
+      slurm_*_runner.sh
+  nextflow/            # planned - not yet implemented
+    main.nf
+    nextflow.config
+    log.run_nextflow.sh
+  dashboard/
+    step2_metrics.tsv
+    pipeline_overview.html
+  docs/
+    debugging.md
+    pipeline_structure_overview.html</div>
+</section>
+
+<section>
+  <div class="section-label">Run Modes</div>
+  <h2 class="section-title">How To Launch</h2>
+  <div class="quickstart">
+    <p>Shell mode gives direct stage control today. A Nextflow DSL2 mode for declarative DAG orchestration is planned <span class="soon-badge">coming soon</span> and will feed the same reporting surfaces once available.</p>
+    <div class="code"># Shell mode
+./_pipelines/shell/run_shell_pipeline.sh --config _pipelines/config/pipeline_parameters.tsv
+
+# Nextflow mode: coming soon</div>
+  </div>
+</section>
+
+<footer>Perturb-Seq-Processing-Pipeline documentation · overview generated for local workflow docs</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.pipe-step').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

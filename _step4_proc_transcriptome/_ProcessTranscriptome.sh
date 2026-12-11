@@ -6,7 +6,7 @@
 #SBATCH --time=60-00:00:00                                # run time, format: D-H:M:S (max wallclock time)
 #SBATCH --output=serialJob.%j.out                         # standard output file name
 #SBATCH --error=serialJob.%j.time                         # standard error output file name
-#SBATCH --mail-user=mpathi.nzima@utsouthwestern.edu        # specify an email address
+#SBATCH --mail-user=user@website.com        # specify an email address
 #SBATCH --mail-type=end                                   # send email when job status change (start, end, abortion and etc.)
 
 setenv PATH ~/.conda/envs/Single-Cell/bin:$PATH

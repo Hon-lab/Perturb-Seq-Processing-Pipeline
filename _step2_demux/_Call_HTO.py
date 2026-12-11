@@ -49,7 +49,7 @@ for cell in AGGR_DF.columns:
     elif AGGR_DF[cell].sum() > 1:
         multiplets.append(cell)
 
-### Print out the metrics for this library into the out file
+#HTO demux run 1
 print ( '\n hto singlets:',len(singlets))
 print ('hto multiplets:',len(multiplets))
 
@@ -68,8 +68,6 @@ sgnon = sg_bool.index[sg_bool.sum(axis=1) == 0]
 sum(sg_bool.sum(axis=0) >0)
 #sg_bool.index[sg_bool.sum(axis=0) ==1]
 
-
-### Generate a Histogram of the number of HTOs per cell
 len(sg1)
 np.mean(sg_bool.sum(axis=1))
 plt.rcParams['font.size'] = 20
@@ -78,6 +76,4 @@ plt.xlabel('# HTO')
 plt.ylabel('# cells')
 plt.savefig('./HTO_distribution.png')
 
-
-### Save the singlets to a pickle file that will contain the oligo barcode to cell association
 AGGR_DF_Singlets.to_pickle('HTO_Singlets_DF.pkl')

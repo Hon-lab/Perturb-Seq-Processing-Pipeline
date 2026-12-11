@@ -24,14 +24,14 @@ from _util_updated import filter_umi
 
 lib1_csv = sys.argv[1]
 
-### path to sgRNA annotation file as defined by the input from the shell scrips
+# path to sgRNA annotation file
 
 csv_DIR = sys.argv[2]
 sg_csv = (pd.read_csv(csv_DIR , delimiter='\t', header = None))
 sg_csv.columns = ('ID', 'Seq')
 
 
-### This is the input for the library, defined in the shell script
+#Adjust and add directories for all input files as needed, from FBA
 lib_1 = pd.read_csv(lib1_csv , compression='gzip',header=0,index_col = 0, sep=',', quotechar='"')
 
 #first library
@@ -50,8 +50,6 @@ AGGR_DF = AGGR_DF.T
 # ## Drop NaNs from sgRNA
 AGGR_DF.dropna(axis=0, inplace=True)
 
-
-### generates an intermediate file before performing the elbow method to determine the cutoffs
 AGGR_DF.to_pickle('./sgRNA_DF_sgDropNaN.pkl')
 
 sg_seq = []
@@ -61,7 +59,7 @@ AGGR_DF.index = sg_seq
 
 print("sg_seq length: ", len(sg_seq))
 
-### Filter sgRNA using the elbow method
+### Filter sgRNA
 AGGR_DF_adj,cutoffs = filter_umi(AGGR_DF)
 temp_DF = AGGR_DF_adj
 
@@ -89,15 +87,11 @@ sg3 = sg_bool.index[sg_bool.sum(axis=1) ==3]
 sg4 = sg_bool.index[sg_bool.sum(axis=1) ==4]
 sgnon = sg_bool.index[sg_bool.sum(axis=1) == 0]
 
-
-### Print out the metrics for this library 
 print('\n sgrna (>0 sgRNA) dirty cells = ', len(sg_bool.index[sg_bool.sum(axis=1) >0]))
 print('\n sgrna (exactly 1 sgRNA) clean cells = ',len(sg1))
 
 print('\n mean sgRNA: ',np.mean(sg_bool.sum(axis=1)))
 
-
-### generate a histogram of the sgRNA to cell association
 plt.rcParams['font.size'] = 20
 plt.hist(sg_bool.sum(axis=1), bins=45)
 plt.xlabel('# sgRNA')

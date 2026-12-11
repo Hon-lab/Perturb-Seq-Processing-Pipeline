@@ -38,7 +38,7 @@ def adjust_feature(feature_matrix, feature_id):
     return feature_matrix
 
 # # change this for the right source directory for the files 
-working_dir = '/project/GCRB/Hon_lab/s215194/Single_Cell/neuronal_pilot_02/_all_exp_combined/aggr_transcriptome/neuro_pilot_02_no_normalization_all/outs/count/'
+working_dir = '/path/to/repo/_step3_aggregation/aggr_transcriptome/experiment_name_no_normalization_all/outs/count/'
 ds = sc.read_10x_h5(working_dir + 'filtered_feature_bc_matrix.h5', gex_only=False)
 
 ds.var_names_make_unique()
@@ -47,7 +47,7 @@ ds.obs_names_make_unique()
 # Load and remove non-singlets and non-sgRNA cells
 
 # # set this to the directory of the singlets
-Singlet_DF = pd.read_pickle('/project/GCRB/Hon_lab/s215194/Single_Cell/neuronal_pilot_02/_all_exp_combined/aggr_dataframe/aggr_combined_df_full.pkl')
+Singlet_DF = pd.read_pickle('/path/to/repo/_step3_aggregation/aggr_dataframe/aggr_combined_df_full.pkl')
 
 Singlet_DF = Singlet_DF.T ## transform the gRNA dataframe to keep rownames as cell ID
 index_1 = Singlet_DF.index

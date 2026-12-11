@@ -37,7 +37,8 @@ overlap_cells = [i for i in Singlet_DF.index if i in sgRNA_DF.index]
 #### Only keep cells also found in singlet df
 Subset_DF = sgRNA_DF.loc[overlap_cells]
 
-### Overlap the cells only found as HTO singlets, as well as containing sgRNAs
+
+
 Subset_DF.to_pickle('final_combined_sgRNA_multiplets_HTO_singlets.pkl')
 
 sg_bool = Subset_DF > 0
@@ -49,7 +50,6 @@ sg3 = sg_bool.index[sg_bool.sum(axis=1) ==3]
 sg4 = sg_bool.index[sg_bool.sum(axis=1) ==4]
 sgnon = sg_bool.index[sg_bool.sum(axis=1) == 0]
 
-### Output the metrics for the final overalap
 print('\n \n clean cells (exacly 1 sgRNA) = ',len(sg1))
 print('dirty cells (>0 sgRNA) = ',len(Subset_DF>1))
 
@@ -59,8 +59,6 @@ max_sgrna = np.max(sg_bool.sum(axis=1))
 print('\n avg_sgrna: ', avg_sgrna)
 print('max_sgrna', max_sgrna)
 
-
-### generates a histogram of the final Singlet sgRNA per cell distribution 
 plt.rcParams['font.size'] = 20
 plt.hist(sg_bool.sum(axis=1), bins=30)
 plt.xlabel('# sgRNA')
