@@ -1,0 +1,3 @@
+fastqs,sample,library_type
+/path/to/sequencing_run_1/scRNA/,LWxxx,Gene Expression
+/path/to/sequencing_run_2/scRNA/,LWxxx,Gene Expression
