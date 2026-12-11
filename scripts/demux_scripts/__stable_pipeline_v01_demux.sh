@@ -6,16 +6,16 @@
 #SBATCH --time=00-06:00:00                                # run time, format: D-H:M:S (max wallclock time)
 #SBATCH --output=serialJob.%j.out_demux_LWxxx                         # standard output file name
 #SBATCH --error=serialJob.%j.time_demux_LWxxx                         # standard error output file name
-#SBATCH --mail-user=mpathi.nzima@utsouthwestern.edu           # specify an email address
+#SBATCH --mail-user=user@website.com           # specify an email address
 #SBATCH --mail-type=end                                   # send email when job status change (start, end, abortion and etc.)
 
-# setenv PATH /home2/s215194/.conda/envs/fba/bin:$PATH
+# setenv PATH /path/to/.conda/envs/fba/bin:$PATH
 
 
-### Each data dir points to the location of a seperate sequencing run. will combine both to map. The sgRNA reference is the annotation file with sgRNA sequences
-set sgRNA_ref=/project/GCRB/Hon_lab/s215194/Single_Cell/Neuro_production_01/sgrna_mapping_ref.csv
+### Each data dir points to the location of a separate sequencing run. The sgRNA/HTO reference is the annotation file with sgRNA/HTO sequences
+set sgRNA_ref=/path/to/reference/sgrna_mapping_ref.csv
 
-set hto_ref=/project/GCRB/Hon_lab/s215194/Single_Cell/Process_scRNA_CMPILOT2/HTO/hto_ref.tsv
+set hto_ref=/path/to/reference/hto_ref.tsv
 
 ### the directory for the sgRNA processing python file
 set SGRNA_DEMUX=./_processs_sgrna.sh
