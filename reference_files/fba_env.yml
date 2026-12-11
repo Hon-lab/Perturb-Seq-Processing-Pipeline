@@ -78,4 +78,4 @@ dependencies:
       - typing-extensions==4.5.0
       - umi-tools==1.1.4
       - xopen==1.7.0
-prefix: /home2/s215194/.conda/envs/fba
+prefix: /path/to/.conda/envs/fba

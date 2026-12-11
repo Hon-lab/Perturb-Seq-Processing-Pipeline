@@ -154,4 +154,4 @@ dependencies:
       - umap-learn==0.4.6
       - wrapt==1.14.1
       - zipp==3.10.0
-prefix: /home2/s215194/.conda/envs/Single-Cell
+prefix: /path/to/.conda/envs/Single-Cell
