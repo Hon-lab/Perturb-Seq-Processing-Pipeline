@@ -1,4 +1,4 @@
-# scripts/
+# scripts
 
 - `_make_folders_and_files.sh`: creates `LW###/_step1_process_transcriptome/` and `LW###/_step2_demux/` folders for a
   range of library IDs and copies/renames the matching templates from `demux_scripts/` into each one (substituting the
