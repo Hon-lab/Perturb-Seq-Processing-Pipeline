@@ -1,5 +1,4 @@
 sample_id,molecule_h5
-library_id,/directory_for_your_mapped_library_#1/
-LWXX1,/directory_for_your_mapped_library/molecule_info.h5
-LWXX2,/directory_for_your_mapped_library/molecule_info.h5
-LWXX3,/directory_for_your_mapped_library/molecule_info.h5
+LW001,/path/to/repo/LW001/_step1_process_transcriptome/LW001_10x/outs/molecule_info.h5
+LW002,/path/to/repo/LW002/_step1_process_transcriptome/LW002_10x/outs/molecule_info.h5
+LW003,/path/to/repo/LW003/_step1_process_transcriptome/LW003_10x/outs/molecule_info.h5

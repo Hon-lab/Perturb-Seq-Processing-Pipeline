@@ -1,22 +1,20 @@
 #!/bin/bash
 
-#SBATCH --job-name=AGGR_lib_10x_neuro_pilot_all
-#SBATCH --partition=512GB
+#SBATCH --job-name=AGGR_lib_10x_All
+#SBATCH --partition=256GB,256GBv1
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --time=30-00:00:00
 #SBATCH --output=job_log.%j.out
 #SBATCH --error=job_log.%j.err
-#SBATCH --mail-user=user@email.com
+#SBATCH --mail-user=user@website.com
 #SBATCH --mail-type=end
 
-STAR=/project/GCRB/Hon_lab/s166631/00.bin/STAR-2.5.2a/bin/Linux_x86_64/STAR
-GENOME_REFERENCE_DIR=/project/GCRB/Hon_lab/s160875/02.annotation/Reference/10X_Genomics/hg38_cellranger-3.0.1/GRCh38/
+# Requires Cell Ranger >= 7.0.1 (any version at or above this is fine).
+module load cellranger/VERSION   # set VERSION to any Cell Ranger release >= 7.0.1 installed on your cluster, e.g. 7.0.1 or 8.0.1
 
-module load cellranger/7.0.0
-
-### id is what you want final library to be called, csv is the information for mapped transcriptome locations pulled from a csv file in the same directory
+### id is what you want the final aggregated library to be called, csv is the information for the mapped transcriptome locations
 cellranger aggr\
-    --id=aggr_libraries_10X_exp\
-	--csv=aggr_libraries.csv\
-	--normalize=none
+           --id=experiment_name_no_normalization_all\
+	   --csv=aggr_libraries.csv\
+	   --normalize=none
